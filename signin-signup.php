@@ -59,10 +59,12 @@ include_once('admin/db_conn.php');
             <div class="mb-3">
               <label for="exampleInputEmail1" class="form-label">Email address</label>
               <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" name="email">
+                <div class="invalid-feedback">Please Enter the valid email.</div>
             </div>
             <div class="mb-3">
               <label for="exampleInputPassword1" class="form-label">Password</label>
               <input type="password" class="form-control" id="exampleInputPassword1" name="password">
+                <div class="invalid-feedback">Password cannot be empty.</div>
             </div>
             <div class="signuplink">
               <h3>You have't a account <a href="#" id="showSignupForm">Click Here</a></h3>
@@ -106,7 +108,7 @@ include_once('admin/db_conn.php');
             }
             $outputTable .= "</table>";
             $outputTable .= "<div class='text-center'><b>Total: " . $total . "</b></div>";
-            $outputTable .= '<button class="btn btn-primary text-center" style="width: 100%; font-size: 20px; font-style:bold;"><a href="test2.php">Proceed to Pay </a></button>';
+            $outputTable .= '<button class="btn btn-primary text-center" style="width: 100%; font-size: 20px; font-style:bold;"><a href="./payments/checkout.php">Proceed to Pay </a></button>';
             echo $outputTable;
           }
 
@@ -138,30 +140,39 @@ include_once('admin/db_conn.php');
             <div class="mb-3">
               <label for="exampleInputEmail1" class="form-label">Full Name</label>
               <input type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" name="fullname">
+               <div class="invalid-feedback">Full Name cannot be empty.</div>
             </div>
             <div class="mb-3">
               <label for="username" class="form-label">UserName</label>
               <input type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" name="username">
+                <div class="invalid-feedback">UserName cannot be empty.</div>
             </div>
             <div class="mb-3">
               <label for="exampleInputEmail1" class="form-label">Phone Number</label>
               <input type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" name="number">
+               <div class="invalid-feedback">Please enter a valid phone number.</div>
             </div>
             <div class="mb-3">
               <label for="exampleInputEmail1" class="form-label">Email address</label>
               <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" name="email">
+                <div class="invalid-feedback">Please enter a valid Email address.</div>
             </div>
             <div class="mb-3">
               <label for="add" class="form-label">Local Address</label>
               <input type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" name="address">
+                <div class="invalid-feedback">Address cannot be empty.</div>
             </div>
-            <div class="mb-3">
-              <label for="exampleInputPassword1" class="form-label">Password</label>
-              <input type="password" class="form-control" id="exampleInputPassword1" name="password">
-            </div>
+<div class="mb-3 position-relative">
+  <label for="exampleInputPassword1" class="form-label">Password</label>
+  <input type="password" class="form-control" id="exampleInputPassword1" name="password">
+  <i class="fa fa-eye" id="togglePassword"
+     style="position: absolute; top: 70%; right: 10px; cursor: pointer;"></i>
+  <div class="invalid-feedback">Password cannot be empty.</div>
+</div>
             <div class="mb-3">
               <label for="exampleInputPassword1" class="form-label">Confirm Password</label>
               <input type="password" class="form-control" id="exampleInputPassword1" name="cpassword">
+                <div class="invalid-feedback">Confirm Password cannot be empty.</div>
             </div>
             <div class="mb-3">
               <label for="profileimage" class="form-label">Profile Image</label>
@@ -174,6 +185,7 @@ include_once('admin/db_conn.php');
                 use that service. The person must agree to abide by the terms of service in order to use the
                 offered service. Terms of service can also be merely a disclaimer, especially regarding the use of
                 websites. </p>
+                  <div class="invalid-feedback">Please check the field.</div>
             </div>
         </div>
         <div class="modal-footer">
@@ -190,16 +202,147 @@ include_once('admin/db_conn.php');
 
   <!-- Bootstrap Bundle with Popper.js -->
   <script src="https://stackpath.bootstrapcdn.com/bootstrap/5.1.3/js/bootstrap.bundle.min.js"></script>
-  <script>
-    // JavaScript to toggle between login and signup forms
-    document.getElementById("showSignupForm").addEventListener("click", function(event) {
+<script>
+  document.getElementById("showSignupForm").addEventListener("click", function (event) {
+    event.preventDefault();
+
+    const loginModalEl = document.getElementById("exampleModal");
+    const signupModalEl = document.getElementById("exampleModal2");
+
+    // Hide login modal (using Bootstrap API)
+    const loginModal = bootstrap.Modal.getInstance(loginModalEl);
+    loginModal.hide();
+
+    // Show signup modal
+    const signupModal = new bootstrap.Modal(signupModalEl);
+    signupModal.show();
+
+  const togglePassword = document.querySelector('#togglePassword');
+  const passwordInput = document.querySelector('#exampleInputPassword1');
+
+  togglePassword.addEventListener('click', function () {
+    const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+    passwordInput.setAttribute('type', type);
+
+    // toggle eye / eye-slash icon
+    this.classList.toggle('fa-eye-slash');
+  });
+
+    // --- Login Form Validation ---
+  const loginForm = document.querySelector('#exampleModal form');
+  loginForm.addEventListener('submit', function (event) {
+    const email = loginForm.querySelector('input[name="email"]');
+    const password = loginForm.querySelector('input[name="password"]');
+    let valid = true;
+
+    if (!email.value.trim()) {
+      email.classList.add('is-invalid');
+      valid = false;
+    } else {
+      email.classList.remove('is-invalid');
+    }
+
+    if (!password.value.trim()) {
+      password.classList.add('is-invalid');
+      valid = false;
+    } else {
+      password.classList.remove('is-invalid');
+    }
+
+    if (!valid) {
       event.preventDefault();
-      document.getElementById("exampleModal").classList.remove("show");
-      document.getElementById("exampleModal").style.display = "none";
-      document.getElementById("exampleModal2").classList.add("show");
-      document.getElementById("exampleModal2").style.display = "block";
-    });
-  </script>
+      event.stopPropagation();
+    }
+  });
+
+
+  // --- Signup Form Validation ---
+  const signupForm = document.getElementById('signupForm');
+  signupForm.addEventListener('submit', function (event) {
+    const fullname = signupForm.querySelector('input[name="fullname"]');
+    const username = signupForm.querySelector('input[name="username"]');
+    const number = signupForm.querySelector('input[name="number"]');
+    const email = signupForm.querySelector('input[name="email"]');
+    const address = signupForm.querySelector('input[name="address"]');
+    const password = signupForm.querySelector('input[name="password"]');
+    const cpassword = signupForm.querySelector('input[name="cpassword"]');
+    const checkbox = signupForm.querySelector('#exampleCheck1');
+
+    let valid = true;
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const phonePattern = /^[0-9]{7,15}$/;
+
+    // Full name
+    if (!fullname.value.trim()) {
+      fullname.classList.add('is-invalid');
+      valid = false;
+    } else {
+      fullname.classList.remove('is-invalid');
+    }
+
+    // Username
+    if (!username.value.trim()) {
+      username.classList.add('is-invalid');
+      valid = false;
+    } else {
+      username.classList.remove('is-invalid');
+    }
+
+    // Phone
+    if (!phonePattern.test(number.value.trim())) {
+      number.classList.add('is-invalid');
+      valid = false;
+    } else {
+      number.classList.remove('is-invalid');
+    }
+
+    // Email
+    if (!emailPattern.test(email.value.trim())) {
+      email.classList.add('is-invalid');
+      valid = false;
+    } else {
+      email.classList.remove('is-invalid');
+    }
+
+    // Address
+    if (!address.value.trim()) {
+      address.classList.add('is-invalid');
+      valid = false;
+    } else {
+      address.classList.remove('is-invalid');
+    }
+
+    // Password
+    if (password.value.length < 6) {
+      password.classList.add('is-invalid');
+      valid = false;
+    } else {
+      password.classList.remove('is-invalid');
+    }
+
+    // Confirm password
+    if (cpassword.value !== password.value || cpassword.value === '') {
+      cpassword.classList.add('is-invalid');
+      valid = false;
+    } else {
+      cpassword.classList.remove('is-invalid');
+    }
+
+    // Terms checkbox
+    if (!checkbox.checked) {
+      checkbox.classList.add('is-invalid');
+      valid = false;
+    } else {
+      checkbox.classList.remove('is-invalid');
+    }
+
+    if (!valid) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  });
+  });
+</script>
 </body>
 
 </html>

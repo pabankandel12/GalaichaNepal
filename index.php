@@ -6,11 +6,12 @@ include_once('test.php');
 
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>
-    <?php echo $title."-Galaicha Nepal";?>
+    <?php echo $title . "-Galaicha Nepal"; ?>
   </title>
   <link rel="stylesheet" href="css/style.css?v=100">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/css/bootstrap.min.css" rel="stylesheet"
@@ -76,6 +77,7 @@ include_once('test.php');
     }
   </style>
 </head>
+
 <body>
   <nav class="navbar navbar-expand-lg bg-primiary" id="navbar">
     <div class="container-fluid">
@@ -99,16 +101,16 @@ include_once('test.php');
             <a class="nav-link" href="about.php">About us</a>
           </li>
         </ul>
-        <form class="search-form me-1" role="search" action="function.php" method = "GET">
+        <form class="search-form me-1" role="search" action="function.php" method="GET">
           <div class="input-group">
             <input class="form-control" type="search" placeholder="Search" aria-label="Search" name="query">
             <button class="btn btn-outline-success" type="submit" name="submit_search"><i class="fa-solid fa-search"></i></button>
           </div>
         </form>
         <?php
-         include ("signin-signup.php");
+        include("signin-signup.php");
 
-         ?>
+        ?>
         <!--  -->
       </div>
     </div>
@@ -122,105 +124,116 @@ include_once('test.php');
   </div>
   <!-- slideImage -->
   <div class="row container-fluid justify-content-evenly mt-5">
-  <div class="col-10">
-    <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="true">
-      <div class="carousel-indicators">
-        <?php
-        include ("admin/config.php");
-        $feature_sql = "SELECT * FROM features LIMIT 3";
-        $feature_result = mysqli_query($conn, $feature_sql);
-        if (mysqli_num_rows($feature_result) > 0) {
-          $slideIndex = 0;
-          while ($row = mysqli_fetch_assoc($feature_result)) {
-            $activeClass = $slideIndex == 0 ? 'active' : '';
-            echo '<button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="' . $slideIndex . '" class="' . $activeClass . '" aria-current="true" aria-label="Slide ' . ($slideIndex + 1) . '"></button>';
-            $slideIndex++;
+    <div class="col-10">
+      <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="true">
+        <div class="carousel-indicators">
+          <?php
+          include("admin/config.php");
+          $feature_sql = "SELECT * FROM features LIMIT 3";
+          $feature_result = mysqli_query($conn, $feature_sql);
+          if (mysqli_num_rows($feature_result) > 0) {
+            $slideIndex = 0;
+            while ($row = mysqli_fetch_assoc($feature_result)) {
+              $activeClass = $slideIndex == 0 ? 'active' : '';
+              echo '<button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="' . $slideIndex . '" class="' . $activeClass . '" aria-current="true" aria-label="Slide ' . ($slideIndex + 1) . '"></button>';
+              $slideIndex++;
+            }
           }
-        }
-        ?>
-      </div>
-      <div class="carousel-inner" id="slideImage">
-        <?php
-        if (mysqli_num_rows($feature_result) > 0) {
-          mysqli_data_seek($feature_result, 0); // Reset pointer to start
-          $slideIndex = 0;
-          while ($row = mysqli_fetch_assoc($feature_result)) {
-            $activeClass = $slideIndex == 0 ? 'active' : '';
-            echo '<div class="carousel-item ' . $activeClass . '">
+          ?>
+        </div>
+        <div class="carousel-inner" id="slideImage">
+          <?php
+          if (mysqli_num_rows($feature_result) > 0) {
+            mysqli_data_seek($feature_result, 0); // Reset pointer to start
+            $slideIndex = 0;
+            while ($row = mysqli_fetch_assoc($feature_result)) {
+              $activeClass = $slideIndex == 0 ? 'active' : '';
+              echo '<div class="carousel-item ' . $activeClass . '">
                     <img src="admin/feature_image/' . $row['feature_image'] . '" class="d-block w-100" alt="...">
                   </div>';
-            $slideIndex++;
+              $slideIndex++;
+            }
           }
-        }
-        ?>
+          ?>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
       </div>
-      <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
-        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-        <span class="visually-hidden">Previous</span>
-      </button>
-      <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
-        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-        <span class="visually-hidden">Next</span>
-      </button>
     </div>
   </div>
-</div>
 
 
   <!--main contain-->
   <div class="product">
     <p>Our Product</p>
-  </div> 
+  </div>
   <div class="container">
     <div class="row justify-content-evenly mt-5" id="card-container">
       <?php
-  
-   $sql = "SELECT * FROM product";
-   $result = mysqli_query($conn,$sql);
-   if(mysqli_num_rows($result)>0){
-    while($row=mysqli_fetch_assoc($result)){
 
-    ?>
-      <div class="col-md-4" id="card">
-        <div class="card" style="width: 22rem;">
-          <img src="admin/images/<?php echo $row['image']; ?>" class="card-img-top" alt="...">
-          <div class="card-body">
-            <h5 class="card-title">
-              <?php echo $row['title'];?>
-            </h5>
-            <p class="card-text">
-              <?php echo substr($row['dis'], 0, 150);?><a href="#single.php">See more</a>
-            </p>
-          </div>
-          <ul class="list-group list-group-flush">
-            <li class="list-group-item">Price:
-              <?php echo $row['price'];?>
-            </li>
-            <li class="list-group-item">Color:
-              <?php echo $row['color'];?>
-            </li>
-          </ul>
-          <div class="card-body">
-            <input type="hidden" id="name<?php echo $row['id'];?>" value="<?php echo $row['title'];?>">
-            <input type="hidden" id="price<?php echo $row['id'];?>" value="<?php echo $row['price'];?>">
-            <?php 
-              // Check if the user is logged in
-              if (isset($_SESSION['Normal_username']) && $_SESSION['Normal_username'] == true) {
-              echo '<button class="btn btn-success add" data-id="' . $row['id'] . '" id="add-to-cart-btn">Add to Cart</button>';
-            } else {
-            echo '<button type="button" class="btn btn-success me-2" data-bs-toggle="modal" data-bs-target="#exampleModal">
-            Add to Cart
-          </button>';
-          }
-          ?>
+      $sql = "SELECT * FROM product";
+      $result = mysqli_query($conn, $sql);
+      if (mysqli_num_rows($result) > 0) {
+        while ($row = mysqli_fetch_assoc($result)) {
 
+      ?>
+          <div class="col-md-4" id="card">
+            <div class="card" style="width: 22rem;">
+              <img src="admin/images/<?php echo $row['image']; ?>" class="card-img-top" alt="...">
+              <div class="card-body">
+                <h5 class="card-title">
+                  <?php echo $row['title']; ?>
+                </h5>
+                <p class="card-text">
+                  <?php echo substr($row['dis'], 0, 150); ?><a href="#single.php">See more</a>
+                </p>
+              </div>
+              <ul class="list-group list-group-flush">
+                <li class="list-group-item">Price:
+                  <?php echo $row['price']; ?>
+                </li>
+                <li class="list-group-item">Color:
+                  <?php echo $row['color']; ?>
+                </li>
+              </ul>
+              <div class="card-body">
+                <input type="hidden" id="name<?php echo $row['id']; ?>" value="<?php echo $row['title']; ?>">
+                <input type="hidden" id="price<?php echo $row['id']; ?>" value="<?php echo $row['price']; ?>">
+                <?php
+                // Check if the user is logged in
+                //     if (isset($_SESSION['Normal_username']) && $_SESSION['Normal_username'] == true) {
+                //     echo '<button class="btn btn-success add" data-id="' . $row['id'] . '" id="add-to-cart-btn">Add to Cart</button>';
+                //   } else {
+                //   echo '<button type="button" class="btn btn-success me-2" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                //   Add to Cart
+                // </button>';
+                //}
+                if (isset($_SESSION['Normal_username']) && $_SESSION['Normal_username'] == true) {
+                  echo '<button class="btn btn-success add" data-id="' . $row['id'] . '" id="add-to-cart-btn">Add to Cart</button>
+          <a href="single.php?id=' . $row['id'] . '" class="btn btn-success me-3">View</a>';
+                } else {
+                  echo '<button type="button" class="btn btn-success me-2" data-bs-toggle="modal" data-bs-target="#exampleModal">
+              Add to Cart
+          </button>
+          <a href="single.php?id=' . $row['id'] . '" class="btn btn-success me-3">View</a>';
+                }
+
+                
+                ?>
+
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
-      <?php 
-    }
-    }
-    ?>
+      <?php
+        }
+      }
+      ?>
     </div>
 
 
@@ -285,10 +298,10 @@ include_once('test.php');
       </div>
     </div>
   </div>
-  <script src="JS/payment.js?v=35"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/js/bootstrap.bundle.min.js"
     integrity="sha384-u1OknCvxWvY5kfmNBILK2hRnQC3Pr17a+RTT6rIHI7NnikvbZlHgTPOOmMi466C8"
     crossorigin="anonymous"></script>
+    <script src="JS/payment.js?v=35"></script>
 </body>
 
 </html>

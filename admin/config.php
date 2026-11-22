@@ -1,3 +1,3 @@
 <?php
-$conn = mysqli_connect("localhost","root","","galaichanepal");
+$conn = mysqli_connect("localhost","root","root","galaichanepal");
 ?>
